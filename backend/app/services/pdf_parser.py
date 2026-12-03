@@ -61,7 +61,14 @@ class FinancialTextExtractor:
     ) -> Tuple[Dict[str, Any], float]:
         vkn_match = re.search(cls.VKN_PATTERN, raw_text, re.IGNORECASE)
         inv_match = re.search(cls.INVOICE_NO_PATTERN, raw_text, re.IGNORECASE)
-        date_match = re.search(cls.DATE_PATTERN, raw_text)
+        invoice_date_label = re.search(
+            r"\bFatura\s+Tarihi\b\s*:?\s*", raw_text, re.IGNORECASE
+        )
+        if invoice_date_label:
+            text_after_label = raw_text[invoice_date_label.end():]
+            date_match = re.match(cls.DATE_PATTERN, text_after_label)
+        else:
+            date_match = re.search(cls.DATE_PATTERN, raw_text)
         total_match = re.search(cls.TOTAL_PATTERN, raw_text, re.IGNORECASE)
         tax_match = re.search(cls.TAX_PATTERN, raw_text, re.IGNORECASE)
 

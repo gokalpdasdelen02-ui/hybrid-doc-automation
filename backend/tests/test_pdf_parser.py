@@ -106,3 +106,14 @@ def test_extract_fields_accepts_iso_date():
     fields, _ = FinancialTextExtractor.extract_fields(text)
 
     assert fields["invoice_date"] == "2026-12-03"
+
+
+def test_extract_fields_prefers_invoice_date():
+    text = invoice_text("1234.56", "234,56").replace(
+        "Tarih: 18.11.2026",
+        "Vade Tarihi: 31.12.2026\nFatura Tarihi: 03.12.2026",
+    )
+
+    fields, _ = FinancialTextExtractor.extract_fields(text)
+
+    assert fields["invoice_date"] == "03.12.2026"
