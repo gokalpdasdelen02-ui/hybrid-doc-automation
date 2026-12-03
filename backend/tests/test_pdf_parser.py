@@ -51,7 +51,12 @@ def invoice_text(total, tax):
 
 @pytest.mark.parametrize(
     ("total", "tax"),
-    [("1234.56", "234.56"), ("1.234,56", "234,56"), ("1,234.56", "234.56")],
+    [
+        ("1234.56", "234.56"),
+        ("1.234,56", "234,56"),
+        ("1,234.56", "234.56"),
+        ("1 234,56", "234,56"),
+    ],
 )
 def test_extract_fields_preserves_total_and_tax(total, tax):
     fields, confidence = FinancialTextExtractor.extract_fields(

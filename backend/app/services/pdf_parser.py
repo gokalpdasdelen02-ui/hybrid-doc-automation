@@ -1,14 +1,18 @@
 import re
 from typing import Dict, Any, Optional, Tuple
 
+
 class FinancialTextExtractor:
     """Ham metin içerisinden kurumsal fatura/dekont alanlarını ayrıştırır."""
 
     VKN_PATTERN = r"(?:VKN|Vergi\s*No|TCKN)[:\s]*([0-9]{10,11})"
     INVOICE_NO_PATTERN = r"(?:Fatura\s*No|Belge\s*No)[:\s]*([A-Z0-9]{3}20[0-9]{11})"
     DATE_PATTERN = r"([0-9]{2}[./-][0-9]{2}[./-]20[0-9]{2})"
-    TOTAL_PATTERN = r"(?:Genel\s*Toplam|Ödenecek\s*Tutar|Toplam\s*Tutar)[:\s]*([0-9.,]+)"
-    TAX_PATTERN = r"(?:Hesaplanan\s*KDV|Toplam\s*KDV|KDV)[:\s]*([0-9.,]+)"
+    AMOUNT_PATTERN = r"([0-9.,]+(?: +[0-9][0-9.,]*)*)"
+    TOTAL_PATTERN = (
+        rf"(?:Genel\s*Toplam|Ödenecek\s*Tutar|Toplam\s*Tutar)[:\s]*{AMOUNT_PATTERN}"
+    )
+    TAX_PATTERN = rf"(?:Hesaplanan\s*KDV|Toplam\s*KDV|KDV)[:\s]*{AMOUNT_PATTERN}"
 
     @staticmethod
     def _parse_amount(val: str) -> Optional[float]:
@@ -28,13 +32,17 @@ class FinancialTextExtractor:
         elif re.fullmatch(r"[0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]{1,2})?", value):
             # İngilizce biçim: 1,234.56 veya 1,234.
             normalized = value.replace(",", "")
+        elif re.fullmatch(r"[0-9]{1,3}(?: +[0-9]{3})+(?:[.,][0-9]{1,2})?", value):
+            normalized = value.replace(" ", "").replace(",", ".")
         else:
             return None
 
         return float(normalized)
 
     @classmethod
-    def extract_fields(cls, raw_text: str, base_confidence: float = 0.98) -> Tuple[Dict[str, Any], float]:
+    def extract_fields(
+        cls, raw_text: str, base_confidence: float = 0.98
+    ) -> Tuple[Dict[str, Any], float]:
         vkn_match = re.search(cls.VKN_PATTERN, raw_text, re.IGNORECASE)
         inv_match = re.search(cls.INVOICE_NO_PATTERN, raw_text, re.IGNORECASE)
         date_match = re.search(cls.DATE_PATTERN, raw_text)
@@ -45,7 +53,9 @@ class FinancialTextExtractor:
             "vendor_tax_id": vkn_match.group(1) if vkn_match else None,
             "invoice_number": inv_match.group(1) if inv_match else None,
             "invoice_date": date_match.group(1) if date_match else None,
-            "total_amount": cls._parse_amount(total_match.group(1)) if total_match else None,
+            "total_amount": (
+                cls._parse_amount(total_match.group(1)) if total_match else None
+            ),
             "tax_amount": cls._parse_amount(tax_match.group(1)) if tax_match else None,
         }
 
