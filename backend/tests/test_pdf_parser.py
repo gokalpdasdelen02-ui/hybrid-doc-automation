@@ -90,3 +90,11 @@ def test_valid_zero_amounts_still_count_as_extracted_fields():
     assert fields["total_amount"] == 0.0
     assert fields["tax_amount"] == 0.0
     assert confidence == 0.99
+
+
+def test_extract_fields_rejects_invalid_calendar_date():
+    text = invoice_text("1234.56", "234,56").replace("18.11.2026", "31.02.2026")
+
+    fields, _ = FinancialTextExtractor.extract_fields(text)
+
+    assert fields["invoice_date"] is None

@@ -1,4 +1,5 @@
 import re
+from datetime import datetime
 from typing import Dict, Any, Optional, Tuple
 
 
@@ -39,6 +40,15 @@ class FinancialTextExtractor:
 
         return float(normalized)
 
+    @staticmethod
+    def _validate_date(value: str) -> Optional[str]:
+        normalized = value.replace("/", ".").replace("-", ".")
+        try:
+            datetime.strptime(normalized, "%d.%m.%Y")
+        except ValueError:
+            return None
+        return value
+
     @classmethod
     def extract_fields(
         cls, raw_text: str, base_confidence: float = 0.98
@@ -52,7 +62,7 @@ class FinancialTextExtractor:
         extracted = {
             "vendor_tax_id": vkn_match.group(1) if vkn_match else None,
             "invoice_number": inv_match.group(1) if inv_match else None,
-            "invoice_date": date_match.group(1) if date_match else None,
+            "invoice_date": cls._validate_date(date_match.group(1)) if date_match else None,
             "total_amount": (
                 cls._parse_amount(total_match.group(1)) if total_match else None
             ),
