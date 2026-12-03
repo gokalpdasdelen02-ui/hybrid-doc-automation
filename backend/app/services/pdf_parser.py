@@ -1,5 +1,5 @@
 import re
-from typing import Dict, Any, Tuple
+from typing import Dict, Any, Optional, Tuple
 
 class FinancialTextExtractor:
     """Ham metin içerisinden kurumsal fatura/dekont alanlarını ayrıştırır."""
@@ -11,12 +11,27 @@ class FinancialTextExtractor:
     TAX_PATTERN = r"(?:Hesaplanan\s*KDV|Toplam\s*KDV|KDV)[:\s]*([0-9.,]+)"
 
     @staticmethod
-    def _parse_amount(val: str) -> float:
-        cleaned = val.replace(".", "").replace(",", ".")
-        try:
-            return float(cleaned)
-        except ValueError:
-            return 0.0
+    def _parse_amount(val: str) -> Optional[float]:
+        """En fazla iki ondalık basamağı ve üçlü binlik gruplarını kabul eder.
+
+        Tek ayırıcıdan sonra üç basamak varsa binlik grubu kabul edilir.
+        Geçersiz tutarlar, gerçek sıfır tutarlarından ayrılmak için None döner.
+        """
+        value = val.strip()
+
+        if re.fullmatch(r"[0-9]+(?:[.,][0-9]{1,2})?", value):
+            # Binlik ayırıcı yok: 1234,56 veya 1234.56.
+            normalized = value.replace(",", ".")
+        elif re.fullmatch(r"[0-9]{1,3}(?:\.[0-9]{3})+(?:,[0-9]{1,2})?", value):
+            # Türkçe biçim: 1.234,56 veya 1.234.
+            normalized = value.replace(".", "").replace(",", ".")
+        elif re.fullmatch(r"[0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]{1,2})?", value):
+            # İngilizce biçim: 1,234.56 veya 1,234.
+            normalized = value.replace(",", "")
+        else:
+            return None
+
+        return float(normalized)
 
     @classmethod
     def extract_fields(cls, raw_text: str, base_confidence: float = 0.98) -> Tuple[Dict[str, Any], float]:
