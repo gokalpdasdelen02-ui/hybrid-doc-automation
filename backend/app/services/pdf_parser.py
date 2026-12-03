@@ -8,7 +8,11 @@ class FinancialTextExtractor:
 
     VKN_PATTERN = r"(?:VKN|Vergi\s*No|TCKN)[:\s]*([0-9]{10,11})"
     INVOICE_NO_PATTERN = r"(?:Fatura\s*No|Belge\s*No)[:\s]*([A-Z0-9]{3}20[0-9]{11})"
-    DATE_PATTERN = r"([0-9]{2}[./-][0-9]{2}[./-]20[0-9]{2})"
+    DATE_PATTERN = (
+        r"(?<![0-9])"
+        r"(20[0-9]{2}-[0-9]{2}-[0-9]{2}|[0-9]{2}[./-][0-9]{2}[./-]20[0-9]{2})"
+        r"(?![0-9])"
+    )
     AMOUNT_PATTERN = r"([0-9.,]+(?: +[0-9][0-9.,]*)*)"
     TOTAL_PATTERN = (
         rf"(?:Genel\s*Toplam|Ödenecek\s*Tutar|Toplam\s*Tutar)[:\s]*{AMOUNT_PATTERN}"
@@ -43,8 +47,10 @@ class FinancialTextExtractor:
     @staticmethod
     def _validate_date(value: str) -> Optional[str]:
         normalized = value.replace("/", ".").replace("-", ".")
+        first_part = normalized.split(".", 1)[0]
+        date_format = "%Y.%m.%d" if len(first_part) == 4 else "%d.%m.%Y"
         try:
-            datetime.strptime(normalized, "%d.%m.%Y")
+            datetime.strptime(normalized, date_format)
         except ValueError:
             return None
         return value

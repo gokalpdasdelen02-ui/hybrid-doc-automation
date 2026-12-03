@@ -98,3 +98,11 @@ def test_extract_fields_rejects_invalid_calendar_date():
     fields, _ = FinancialTextExtractor.extract_fields(text)
 
     assert fields["invoice_date"] is None
+
+
+def test_extract_fields_accepts_iso_date():
+    text = invoice_text("1234.56", "234,56").replace("18.11.2026", "2026-12-03")
+
+    fields, _ = FinancialTextExtractor.extract_fields(text)
+
+    assert fields["invoice_date"] == "2026-12-03"
