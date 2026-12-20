@@ -5,63 +5,279 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hibrit Belge Ayrıştırma ve Muhasebe Otomasyonu</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body class="bg-slate-50 min-h-screen flex items-center justify-center p-6">
-    <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-lg">
-        <h2 class="text-2xl font-bold mb-6 text-center text-slate-800">Fatura / Dekont Yükle</h2>
-        
-        <div class="border-2 border-dashed border-slate-300 rounded-lg p-8 flex flex-col items-center justify-center cursor-pointer hover:bg-slate-50 transition">
-            <p class="text-sm text-slate-500 text-center mb-3">Belgenizi buraya sürükleyin veya seçin</p>
-            <input type="file" id="fileInput" class="text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" accept=".pdf,.png,.jpg,.jpeg">
-        </div>
+<body>
 
-        <button id="uploadBtn" class="w-full mt-6 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-4 rounded-lg transition shadow-md">
-            Sisteme Gönder ve Analiz Et
-        </button>
+    <aside class="sidebar">
 
-        <pre id="result" class="mt-6 p-4 bg-slate-900 text-green-400 rounded-lg text-xs overflow-x-auto hidden max-h-60"></pre>
+    <div class="logo">
+        <i data-lucide="files"></i>
+        <span>Hibrit Belge</span>
     </div>
 
-    <script>
-        document.getElementById('uploadBtn').addEventListener('click', async () => {
-            const fileInput = document.getElementById('fileInput');
-            const resultDiv = document.getElementById('result');
+    <nav class="menu">
+    <p class="menu-title">ÇALIŞMA ALANI</p>
 
-            if (fileInput.files.length === 0) {
-                resultDiv.textContent = 'Lütfen önce bir belge seçin.';
-                resultDiv.className = "mt-6 p-4 bg-red-100 text-red-700 rounded-lg text-sm";
-                resultDiv.classList.remove('hidden');
-                return;
-            }
+        <button class="menu-item active">
+            <i data-lucide="scan-line"></i>
+            <span>Fatura Analizi</span>
+        </button>
 
-            const formData = new FormData();
-            formData.append('file', fileInput.files[0]);
+        <button class="menu-item">
+            <i data-lucide="folder-open"></i>
+            <span>Belgelerim</span>
+        </button>
 
-            resultDiv.textContent = 'Belge işleniyor, lütfen bekleyin...';
-            resultDiv.className = "mt-6 p-4 bg-slate-900 text-yellow-400 rounded-lg text-xs overflow-x-auto";
-            resultDiv.classList.remove('hidden');
+        <button class="menu-item">
+            <i data-lucide="clock-3"></i>
+            <span>Onay Bekleyenler</span>
+        </button>
 
-            try {
-                // Doğru FastAPI endpoint adresimiz bağlandı
-                const response = await fetch('http://localhost:8000/api/v1/documents/analyze', {
-                    method: 'POST',
-                    body: formData
-                });
+    </nav>
+    <div class="user-profile">
 
-                if (response.ok) {
-                    const data = await response.json();
-                    resultDiv.className = "mt-6 p-4 bg-slate-900 text-green-400 rounded-lg text-xs overflow-x-auto max-h-60";
-                    resultDiv.textContent = JSON.stringify(data, null, 2);
-                } else {
-                    const errData = await response.json().catch(() => ({}));
-                    resultDiv.className = "mt-6 p-4 bg-red-100 text-red-700 rounded-lg text-sm";
-                    resultDiv.textContent = 'API Hatası: ' + (errData.detail || 'Belge işlenemedi.');
-                }
-            } catch (error) {
-                resultDiv.className = "mt-6 p-4 bg-red-100 text-red-700 rounded-lg text-sm";
-                resultDiv.textContent = 'Bağlantı hatası: Backend sunucusu (FastAPI) açık mı?';
-            }
-        });
-    </script>
+    <div class="user-avatar">
+        GD
+    </div>
+
+    <div class="user-info">
+        <span class="user-name">Gökalp Daşdelen</span>
+        <span class="user-role">Yönetici</span>
+    </div>
+
+    </div>
+</aside>
+
+    <main class="main-content">
+
+    <!-- Sayfa başlığı -->
+
+    <header class="page-header">
+
+        <div class="breadcrumb">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Yönetim Paneli</span>
+            <span>/</span>
+            <span>Fatura Analizi</span>
+        </div>
+
+        <h1>Fatura Analizi</h1>
+
+    </header>
+
+    <!-- Ana analiz alanı -->
+
+    <div class="analysis-grid">
+
+        <!-- Sol panel -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+                <h2>Belge Yükle</h2>
+            </div>
+
+            <div class="panel-body">
+
+                <!-- Dosya yükleme alanı -->
+
+<label class="drop-zone" id="dropZone">
+
+    <i data-lucide="upload"></i>
+
+    <span class="drop-title">
+        Belgenizi buraya sürükleyin
+    </span>
+
+    <span class="drop-select">
+        veya dosya seçin
+    </span>
+
+    <span class="drop-formats">
+        PDF, PNG veya JPEG
+    </span>
+
+    <input
+        type="file"
+        id="fileInput"
+        accept=".pdf,.png,.jpg,.jpeg"
+        aria-label="Belge seç"
+    >
+
+</label>
+
+<!-- Seçilen dosyanın bilgileri -->
+
+<div class="file-info" id="fileInfo" hidden>
+
+    <i data-lucide="file-text"></i>
+
+    <div class="file-details">
+        <span id="fileName"></span>
+        <span id="fileSize"></span>
+    </div>
+
+    <button type="button" id="removeFile"
+            aria-label="Dosyayı kaldır">
+        <i data-lucide="x"></i>
+    </button>
+
+</div>
+
+<!-- Analiz butonu -->
+
+<button id="uploadBtn" class="analyze-btn">
+    <i data-lucide="scan-text"></i>
+    <span>Analiz Et</span>
+</button>
+
+            </div>
+
+        </section>
+
+        <!-- Sağ panel - Analiz Sonucu -->
+
+<section class="panel">
+
+    <div class="panel-header result-header">
+
+        <h2>Analiz Sonucu</h2>
+
+        <span id="statusBadge" class="status-badge" hidden>
+        </span>
+
+    </div>
+
+    <div class="panel-body">
+
+        <!-- Başlangıç ekranı -->
+
+        <div id="emptyState" class="empty-state">
+
+            <i data-lucide="file-search"></i>
+
+            <p>Henüz bir belge analiz edilmedi.</p>
+
+            <span>
+                Analiz sonuçlarını görmek için bir belge yükleyin.
+            </span>
+
+        </div>
+
+        <!-- Yükleniyor ekranı -->
+
+        <div id="loadingState" class="loading-state" hidden>
+
+            <div class="spinner"></div>
+
+            <p>Belge analiz ediliyor...</p>
+
+        </div>
+
+        <!-- Hata mesajı -->
+
+        <pre id="result" class="hidden"></pre>
+
+        <!-- Başarılı analiz sonucu -->
+
+        <div id="analysisResult" hidden>
+
+            <!-- Güven skoru -->
+
+            <div class="confidence-section">
+
+                <div class="confidence-header">
+                    <span>Belge güven skoru</span>
+                    <span id="confidenceValue"></span>
+                </div>
+
+                <div class="confidence-bar">
+                    <div id="confidenceFill"></div>
+                </div>
+
+            </div>
+
+            <!-- Fatura bilgileri -->
+
+            <table class="result-table">
+
+                <tbody>
+
+                    <tr>
+                        <th scope="row">Satıcı VKN</th>
+                        <td id="vendorTaxId"></td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Fatura No</th>
+                        <td id="invoiceNumber"></td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Fatura Tarihi</th>
+                        <td id="invoiceDate"></td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">KDV Tutarı</th>
+                        <td id="taxAmount"></td>
+                    </tr>
+
+                    <tr class="total-row">
+                        <th scope="row">Genel Toplam</th>
+                        <td id="totalAmount"></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <!-- İşlem bilgileri -->
+
+            <div class="processing-info">
+
+                <div>
+                    <i data-lucide="scan-text"></i>
+                    <span id="routingPath"></span>
+                </div>
+
+                <div>
+                    <i data-lucide="timer"></i>
+                    <span id="processingTime"></span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+    </div>
+
+    <!-- Geçmiş belgeler -->
+
+    <section class="panel recent-documents">
+
+        <div class="panel-header">
+            <h2>Son Belgeler</h2>
+        </div>
+
+        <div class="panel-body">
+
+        </div>
+
+    </section>
+
+</main>
+    <script src="script.js"></script>
 </body>
 </html>
