@@ -265,17 +265,41 @@
 
     <!-- Geçmiş belgeler -->
 
-    <section class="panel recent-documents">
+<section class="panel recent-documents">
 
-        <div class="panel-header">
-            <h2>Son Belgeler</h2>
+    <div class="panel-header">
+        <h2>Son Belgeler</h2>
+    </div>
+
+    <div class="table-wrapper">
+
+        <table class="documents-table">
+
+            <thead>
+                <tr>
+                    <th scope="col">Dosya Adı</th>
+                    <th scope="col">Fatura Tarihi</th>
+                    <th scope="col">Toplam Tutar</th>
+                    <th scope="col">Güven Skoru</th>
+                    <th scope="col">Durum</th>
+                </tr>
+            </thead>
+
+            <tbody id="recentDocumentsBody">
+
+            </tbody>
+
+        </table>
+
+        <!-- Tablo durum mesajı -->
+
+        <div id="documentsMessage" class="documents-message">
+            Belgeler yükleniyor...
         </div>
 
-        <div class="panel-body">
+    </div>
 
-        </div>
-
-    </section>
+</section>
 
 </main>
     <script src="script.js"></script>

@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from .database import Base, engine, get_db
 from .models import DocumentRecord
-from .schemas import DocumentAnalysisResponse, ExtractedFieldsSchema
+from .schemas import DocumentAnalysisResponse, ExtractedFieldsSchema, DocumentListItem
 from .services.router_poc import HybridDocumentRouter
 
 Base.metadata.create_all(bind=engine)
@@ -75,3 +75,12 @@ async def analyze_document(file: UploadFile = File(...), db: Session = Depends(g
         status=record.status,
         extracted_data=ExtractedFieldsSchema(**fields),
     )
+
+
+@app.get("/api/v1/documents/recent", response_model=list[DocumentListItem])
+def get_recent_documents(db: Session = Depends(get_db)):
+    documents = (
+        db.query(DocumentRecord).order_by(DocumentRecord.id.desc()).limit(5).all()
+    )
+
+    return documents

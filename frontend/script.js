@@ -38,6 +38,11 @@ const totalAmount = document.getElementById("totalAmount");
 const routingPath = document.getElementById("routingPath");
 const processingTime = document.getElementById("processingTime");
 
+// Son belgeler tablosu
+
+const recentDocumentsBody = document.getElementById("recentDocumentsBody");
+const documentsMessage = document.getElementById("documentsMessage");
+
 // Analiz ekranının durumunu yönetir
 
 function setScreenState(state) {
@@ -143,6 +148,106 @@ function displayAnalysisResult(data) {
 
     // 6. Sonuç panelini göster
     setScreenState("success");
+}
+
+async function loadRecentDocuments() {
+
+    documentsMessage.hidden = false;
+    documentsMessage.classList.remove("error");
+    documentsMessage.textContent = "Belgeler yükleniyor...";
+
+    recentDocumentsBody.replaceChildren();
+
+    try {
+        const response = await fetch(
+            "http://localhost:8000/api/v1/documents/recent"
+        );
+
+        if (!response.ok) {
+            throw new Error("Belgeler alınamadı.");
+        }
+
+        const documents = await response.json();
+
+        // Kayıt yoksa
+        if (documents.length === 0) {
+            documentsMessage.textContent =
+                "Henüz analiz edilmiş bir belge bulunmuyor.";
+            return;
+        }
+
+        // Her belge için bir satır oluştur
+        documents.forEach(function (doc) {
+
+            const row = document.createElement("tr");
+
+            // Dosya adı
+            const nameCell = row.insertCell();
+
+            const nameContainer = document.createElement("div");
+            nameContainer.className = "document-name";
+
+            const icon = document.createElement("i");
+            icon.setAttribute("data-lucide", "file-text");
+
+            const name = document.createElement("span");
+            name.textContent = doc.filename;
+
+            nameContainer.append(icon, name);
+            nameCell.appendChild(nameContainer);
+
+            // Fatura tarihi
+            const dateCell = row.insertCell();
+            dateCell.textContent = formatDate(doc.invoice_date);
+
+            // Toplam tutar
+            const amountCell = row.insertCell();
+            amountCell.textContent = formatCurrency(doc.total_amount);
+
+            // Güven skoru
+            const confidenceCell = row.insertCell();
+
+            confidenceCell.textContent =
+                `%${(doc.confidence_score * 100).toLocaleString("tr-TR", {
+                    maximumFractionDigits: 2
+                })}`;
+
+            // Onay durumu
+            const statusCell = row.insertCell();
+            const badge = document.createElement("span");
+
+            if (doc.status === "OTOMATIK_ONAY") {
+                badge.className = "document-status approved";
+                badge.textContent = "Otomatik Onay";
+            } else if (doc.status === "MANUEL_ONAY_BEKLIYOR") {
+                badge.className = "document-status pending";
+                badge.textContent = "Manuel Onay Bekliyor";
+            } else {
+                badge.className = "document-status";
+                badge.textContent = "Bilinmiyor";
+            }
+
+            statusCell.appendChild(badge);
+
+            // Satırı tabloya ekle
+            recentDocumentsBody.appendChild(row);
+        });
+
+        documentsMessage.hidden = true;
+
+        // Dinamik oluşturulan ikonları yükle
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+
+    } catch (error) {
+        console.error("Belge listeleme hatası:", error);
+
+        documentsMessage.hidden = false;
+        documentsMessage.classList.add("error");
+        documentsMessage.textContent =
+            "Belgeler yüklenirken bir hata oluştu.";
+    }
 }
 
 // Dosya seçildiğinde bilgilerini göster
@@ -251,6 +356,9 @@ uploadBtn.addEventListener("click", async () => {
         // 7. Analiz sonuçlarını ekrana yerleştir
         displayAnalysisResult(data);
 
+        // 8. Son belgeler tablosunu güncelle
+        loadRecentDocuments();
+
     } catch (error) {
         console.error("Analiz hatası:", error);
 
@@ -266,3 +374,6 @@ uploadBtn.addEventListener("click", async () => {
         uploadBtn.disabled = false;
     }
 });
+
+// Sayfa açıldığında son belgeleri getir
+loadRecentDocuments();

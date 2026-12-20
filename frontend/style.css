@@ -241,11 +241,6 @@ textarea {
     background-color: #005553;
 }
 
-/* Son belgeler */
-
-.recent-documents .panel-body {
-    min-height: 120px;
-}
 
 /* Sürükle bırak alanı */
 
@@ -604,4 +599,135 @@ textarea {
 
 #result.hidden {
     display: none;
+}
+
+/* Son belgeler tablosu */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.documents-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+/* Tablo başlıkları */
+
+.documents-table thead {
+    background-color: #f5f7f7;
+}
+
+.documents-table th {
+    padding: 14px 20px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    color: #536466;
+    white-space: nowrap;
+    border-bottom: 1px solid #d6dddf;
+}
+
+/* Tablo hücreleri */
+
+.documents-table td {
+    padding: 16px 20px;
+    color: #1d2d30;
+    border-bottom: 1px solid #e5ebeb;
+    vertical-align: middle;
+}
+
+.documents-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Satır üzerine gelindiğinde */
+
+.documents-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.documents-table tbody tr:hover {
+    background-color: #f3f8f7;
+}
+
+/* Dosya adı */
+
+.document-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.document-name svg {
+    width: 18px;
+    height: 18px;
+    color: #006a68;
+    flex-shrink: 0;
+}
+
+/* Parasal değerler */
+
+.documents-table th:nth-child(3),
+.documents-table td:nth-child(3) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Güven skoru */
+
+.documents-table th:nth-child(4),
+.documents-table td:nth-child(4) {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Durum etiketleri */
+
+.document-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.document-status.approved {
+    background-color: #e6f4ec;
+    color: #196641;
+}
+
+.document-status.pending {
+    background-color: #fff3df;
+    color: #975004;
+}
+
+/* Durum göstergesi */
+
+.document-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+/* Tablo durum mesajları */
+
+.documents-message {
+    padding: 40px 20px;
+    text-align: center;
+    font-size: 14px;
+    color: #687879;
+}
+
+.documents-message.error {
+    color: #a3312a;
 }
