@@ -18,3 +18,22 @@ build/
 .DS_Store
 .vscode/
 .idea/
+
+# Test & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Python build files
+*.egg-info/
+
+# Database temporary files
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Log files
+*.log
+
+# Temporary evaluation outputs
+evaluation/results/analysis_results.json
