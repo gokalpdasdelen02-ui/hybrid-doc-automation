@@ -1,0 +1,41 @@
+﻿Cihaz;Belge ID;Kategori;İşleme Yöntemi;Doğru Alan;Toplam Alan;Doğruluk (%);Güven Skoru (%);İşlem Süresi (ms);Onay Durumu
+CPU;F01;digital_pdf;DIGITAL_PDF;5;5;100,00;99,00;29,50;Otomatik Onay
+CPU;F02;digital_pdf;DIGITAL_PDF;5;5;100,00;99,00;4,03;Otomatik Onay
+CPU;F03;digital_pdf;DIGITAL_PDF;4;5;80,00;89,10;2,40;Manuel Onay Bekliyor
+CPU;F04;digital_pdf;DIGITAL_PDF;5;5;100,00;99,00;8,86;Otomatik Onay
+CPU;F05;digital_pdf;DIGITAL_PDF;5;5;100,00;99,00;18,73;Otomatik Onay
+CPU;F06;digital_pdf;DIGITAL_PDF;4;5;80,00;89,10;23,13;Manuel Onay Bekliyor
+CPU;F07;digital_pdf;DIGITAL_PDF;5;5;100,00;99,00;2,87;Otomatik Onay
+CPU;F08;digital_pdf;DIGITAL_PDF;4;5;80,00;89,10;2,19;Manuel Onay Bekliyor
+CPU;F09;scanned_pdf;OCR_PIPELINE;4;5;80,00;80,23;24867,48;Manuel Onay Bekliyor
+CPU;F10;scanned_pdf;OCR_PIPELINE;5;5;100,00;92,53;13782,49;Manuel Onay Bekliyor
+CPU;F11;scanned_pdf;OCR_PIPELINE;4;5;80,00;83,35;13286,14;Manuel Onay Bekliyor
+CPU;F12;scanned_pdf;OCR_PIPELINE;5;5;100,00;92,90;13221,53;Manuel Onay Bekliyor
+CPU;F13;images;OCR_PIPELINE;4;5;80,00;72,08;13926,85;Manuel Onay Bekliyor
+CPU;F14;images;OCR_PIPELINE;4;5;80,00;80,15;13316,90;Manuel Onay Bekliyor
+CPU;F15;images;OCR_PIPELINE;5;5;100,00;89,84;13551,49;Manuel Onay Bekliyor
+CPU;F16;images;OCR_PIPELINE;3;5;60,00;71,54;13629,22;Manuel Onay Bekliyor
+CPU;F17;receipts;DIGITAL_PDF;1;3;33,33;59,40;29,70;Manuel Onay Bekliyor
+CPU;F18;receipts;DIGITAL_PDF;1;3;33,33;59,40;1,77;Manuel Onay Bekliyor
+CPU;F19;invalid;DIGITAL_PDF;5;5;100,00;89,10;2,05;Manuel Onay Bekliyor
+CPU;F20;invalid;DIGITAL_PDF;5;5;100,00;89,10;1,89;Manuel Onay Bekliyor
+GPU;F01;digital_pdf;DIGITAL_PDF;5;5;100,00;99,00;17,68;Otomatik Onay
+GPU;F02;digital_pdf;DIGITAL_PDF;5;5;100,00;99,00;2,37;Otomatik Onay
+GPU;F03;digital_pdf;DIGITAL_PDF;4;5;80,00;89,10;2,08;Manuel Onay Bekliyor
+GPU;F04;digital_pdf;DIGITAL_PDF;5;5;100,00;99,00;2,08;Otomatik Onay
+GPU;F05;digital_pdf;DIGITAL_PDF;5;5;100,00;99,00;2,02;Otomatik Onay
+GPU;F06;digital_pdf;DIGITAL_PDF;4;5;80,00;89,10;1,98;Manuel Onay Bekliyor
+GPU;F07;digital_pdf;DIGITAL_PDF;5;5;100,00;99,00;2,01;Otomatik Onay
+GPU;F08;digital_pdf;DIGITAL_PDF;4;5;80,00;89,10;1,98;Manuel Onay Bekliyor
+GPU;F09;scanned_pdf;OCR_PIPELINE;4;5;80,00;80,23;10476,48;Manuel Onay Bekliyor
+GPU;F10;scanned_pdf;OCR_PIPELINE;5;5;100,00;92,53;4067,55;Manuel Onay Bekliyor
+GPU;F11;scanned_pdf;OCR_PIPELINE;4;5;80,00;83,35;3704,57;Manuel Onay Bekliyor
+GPU;F12;scanned_pdf;OCR_PIPELINE;5;5;100,00;92,90;4414,46;Manuel Onay Bekliyor
+GPU;F13;images;OCR_PIPELINE;4;5;80,00;72,08;4130,20;Manuel Onay Bekliyor
+GPU;F14;images;OCR_PIPELINE;4;5;80,00;80,15;3651,58;Manuel Onay Bekliyor
+GPU;F15;images;OCR_PIPELINE;5;5;100,00;89,84;3786,25;Manuel Onay Bekliyor
+GPU;F16;images;OCR_PIPELINE;3;5;60,00;71,54;3415,18;Manuel Onay Bekliyor
+GPU;F17;receipts;DIGITAL_PDF;1;3;33,33;59,40;63,39;Manuel Onay Bekliyor
+GPU;F18;receipts;DIGITAL_PDF;1;3;33,33;59,40;2,25;Manuel Onay Bekliyor
+GPU;F19;invalid;DIGITAL_PDF;5;5;100,00;89,10;2,28;Manuel Onay Bekliyor
+GPU;F20;invalid;DIGITAL_PDF;5;5;100,00;89,10;2,48;Manuel Onay Bekliyor

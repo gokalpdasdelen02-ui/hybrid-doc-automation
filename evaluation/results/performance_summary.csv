@@ -1,0 +1,11 @@
+﻿Metrik;CPU;GPU (MPS)
+Ortalama Dijital PDF Süresi (ms);11,46;4,03
+Ortalama OCR Süresi (ms);14947,76;4705,78
+İlk OCR Süresi (ms);24867,48;10476,48
+İlk İşlem Hariç OCR Ortalaması (ms);13530,66;3881,40
+OCR Medyan Süresi (ms);13590,35;3926,90
+Genel Alan Başarısı (%);86,46;86,46
+Fatura Doğruluğu (%);88,75;88,75
+Yönlendirme Doğruluğu (%);100,00;100,00
+Otomatik Onay Sayısı;5;5
+Manuel Onay Sayısı;15;15
