@@ -1,0 +1,300 @@
+[
+    {
+        "document_id": "F01",
+        "source_id": "F01",
+        "document_type": "invoice",
+        "category": "digital_pdf",
+        "filename": "F01_invoice.pdf",
+        "expected_routing": "DIGITAL_PDF",
+        "expected_fields": {
+            "vendor_tax_id": "1234567890",
+            "invoice_number": "TEK2026000000001",
+            "invoice_date": "03.12.2026",
+            "tax_amount": 250.0,
+            "total_amount": 1500.0
+        }
+    },
+    {
+        "document_id": "F02",
+        "source_id": "F02",
+        "document_type": "invoice",
+        "category": "digital_pdf",
+        "filename": "F02_invoice.pdf",
+        "expected_routing": "DIGITAL_PDF",
+        "expected_fields": {
+            "vendor_tax_id": "2345678901",
+            "invoice_number": "OFS2026000000002",
+            "invoice_date": "05.12.2026",
+            "tax_amount": 1470.0,
+            "total_amount": 8820.0
+        }
+    },
+    {
+        "document_id": "F03",
+        "source_id": "F03",
+        "document_type": "invoice",
+        "category": "digital_pdf",
+        "filename": "F03_invoice.pdf",
+        "expected_routing": "DIGITAL_PDF",
+        "expected_fields": {
+            "vendor_tax_id": "3456789012",
+            "invoice_number": "YZL2026000000003",
+            "invoice_date": "07.12.2026",
+            "tax_amount": 2500.0,
+            "total_amount": 15000.0
+        }
+    },
+    {
+        "document_id": "F04",
+        "source_id": "F04",
+        "document_type": "invoice",
+        "category": "digital_pdf",
+        "filename": "F04_invoice.pdf",
+        "expected_routing": "DIGITAL_PDF",
+        "expected_fields": {
+            "vendor_tax_id": "4567890123",
+            "invoice_number": "ELK2026000000004",
+            "invoice_date": "09.12.2026",
+            "tax_amount": 1399.96,
+            "total_amount": 8399.76
+        }
+    },
+    {
+        "document_id": "F05",
+        "source_id": "F05",
+        "document_type": "invoice",
+        "category": "digital_pdf",
+        "filename": "F05_invoice.pdf",
+        "expected_routing": "DIGITAL_PDF",
+        "expected_fields": {
+            "vendor_tax_id": "5678901234",
+            "invoice_number": "MKN2026000000005",
+            "invoice_date": "11.12.2026",
+            "tax_amount": 260600.4,
+            "total_amount": 1563602.4
+        }
+    },
+    {
+        "document_id": "F06",
+        "source_id": "F06",
+        "document_type": "invoice",
+        "category": "digital_pdf",
+        "filename": "F06_invoice.pdf",
+        "expected_routing": "DIGITAL_PDF",
+        "expected_fields": {
+            "vendor_tax_id": "6789012345",
+            "invoice_number": "EGT2026000000006",
+            "invoice_date": "13.12.2026",
+            "tax_amount": 0.0,
+            "total_amount": 5000.0
+        }
+    },
+    {
+        "document_id": "F07",
+        "source_id": "F07",
+        "document_type": "invoice",
+        "category": "digital_pdf",
+        "filename": "F07_invoice.pdf",
+        "expected_routing": "DIGITAL_PDF",
+        "expected_fields": {
+            "vendor_tax_id": "7890123456",
+            "invoice_number": "LOJ2026000000007",
+            "invoice_date": "15.12.2026",
+            "tax_amount": 1750.0,
+            "total_amount": 10500.0
+        }
+    },
+    {
+        "document_id": "F08",
+        "source_id": "F08",
+        "document_type": "invoice",
+        "category": "digital_pdf",
+        "filename": "F08_invoice.pdf",
+        "expected_routing": "DIGITAL_PDF",
+        "expected_fields": {
+            "vendor_tax_id": "8901234567",
+            "invoice_number": "MBL2026000000008",
+            "invoice_date": "17.12.2026",
+            "tax_amount": 1875.4,
+            "total_amount": 11252.4
+        }
+    },
+    {
+        "document_id": "F09",
+        "source_id": "F01",
+        "document_type": "invoice",
+        "category": "scanned_pdf",
+        "filename": "F09_scanned.pdf",
+        "expected_routing": "OCR_PIPELINE",
+        "expected_fields": {
+            "vendor_tax_id": "1234567890",
+            "invoice_number": "TEK2026000000001",
+            "invoice_date": "03.12.2026",
+            "tax_amount": 250.0,
+            "total_amount": 1500.0
+        }
+    },
+    {
+        "document_id": "F10",
+        "source_id": "F02",
+        "document_type": "invoice",
+        "category": "scanned_pdf",
+        "filename": "F10_scanned.pdf",
+        "expected_routing": "OCR_PIPELINE",
+        "expected_fields": {
+            "vendor_tax_id": "2345678901",
+            "invoice_number": "OFS2026000000002",
+            "invoice_date": "05.12.2026",
+            "tax_amount": 1470.0,
+            "total_amount": 8820.0
+        }
+    },
+    {
+        "document_id": "F11",
+        "source_id": "F03",
+        "document_type": "invoice",
+        "category": "scanned_pdf",
+        "filename": "F11_scanned.pdf",
+        "expected_routing": "OCR_PIPELINE",
+        "expected_fields": {
+            "vendor_tax_id": "3456789012",
+            "invoice_number": "YZL2026000000003",
+            "invoice_date": "07.12.2026",
+            "tax_amount": 2500.0,
+            "total_amount": 15000.0
+        }
+    },
+    {
+        "document_id": "F12",
+        "source_id": "F04",
+        "document_type": "invoice",
+        "category": "scanned_pdf",
+        "filename": "F12_scanned.pdf",
+        "expected_routing": "OCR_PIPELINE",
+        "expected_fields": {
+            "vendor_tax_id": "4567890123",
+            "invoice_number": "ELK2026000000004",
+            "invoice_date": "09.12.2026",
+            "tax_amount": 1399.96,
+            "total_amount": 8399.76
+        }
+    },
+    {
+        "document_id": "F13",
+        "source_id": "F05",
+        "document_type": "invoice",
+        "category": "images",
+        "filename": "F13_invoice.png",
+        "expected_routing": "OCR_PIPELINE",
+        "expected_fields": {
+            "vendor_tax_id": "5678901234",
+            "invoice_number": "MKN2026000000005",
+            "invoice_date": "11.12.2026",
+            "tax_amount": 260600.4,
+            "total_amount": 1563602.4
+        }
+    },
+    {
+        "document_id": "F14",
+        "source_id": "F06",
+        "document_type": "invoice",
+        "category": "images",
+        "filename": "F14_invoice.png",
+        "expected_routing": "OCR_PIPELINE",
+        "expected_fields": {
+            "vendor_tax_id": "6789012345",
+            "invoice_number": "EGT2026000000006",
+            "invoice_date": "13.12.2026",
+            "tax_amount": 0.0,
+            "total_amount": 5000.0
+        }
+    },
+    {
+        "document_id": "F15",
+        "source_id": "F07",
+        "document_type": "invoice",
+        "category": "images",
+        "filename": "F15_invoice.jpg",
+        "expected_routing": "OCR_PIPELINE",
+        "expected_fields": {
+            "vendor_tax_id": "7890123456",
+            "invoice_number": "LOJ2026000000007",
+            "invoice_date": "15.12.2026",
+            "tax_amount": 1750.0,
+            "total_amount": 10500.0
+        }
+    },
+    {
+        "document_id": "F16",
+        "source_id": "F08",
+        "document_type": "invoice",
+        "category": "images",
+        "filename": "F16_invoice.jpg",
+        "expected_routing": "OCR_PIPELINE",
+        "expected_fields": {
+            "vendor_tax_id": "8901234567",
+            "invoice_number": "MBL2026000000008",
+            "invoice_date": "17.12.2026",
+            "tax_amount": 1875.4,
+            "total_amount": 11252.4
+        }
+    },
+    {
+        "document_id": "F17",
+        "source_id": "F17",
+        "document_type": "bank_receipt",
+        "category": "receipts",
+        "filename": "F17_receipt.pdf",
+        "expected_routing": "DIGITAL_PDF",
+        "expected_fields": {
+            "invoice_number": "HVL2026000000001",
+            "invoice_date": "18.12.2026",
+            "total_amount": 7500.0
+        }
+    },
+    {
+        "document_id": "F18",
+        "source_id": "F18",
+        "document_type": "bank_receipt",
+        "category": "receipts",
+        "filename": "F18_receipt.pdf",
+        "expected_routing": "DIGITAL_PDF",
+        "expected_fields": {
+            "invoice_number": "EFT2026000000002",
+            "invoice_date": "19.12.2026",
+            "total_amount": 15750.5
+        }
+    },
+    {
+        "document_id": "F19",
+        "source_id": "F19",
+        "document_type": "invalid_invoice",
+        "category": "invalid",
+        "filename": "F19_invalid.pdf",
+        "expected_routing": "DIGITAL_PDF",
+        "expected_manual_review": true,
+        "expected_fields": {
+            "vendor_tax_id": null,
+            "invoice_number": "TEK2026000000019",
+            "invoice_date": "03.12.2026",
+            "tax_amount": 250.0,
+            "total_amount": 1500.0
+        }
+    },
+    {
+        "document_id": "F20",
+        "source_id": "F20",
+        "document_type": "invalid_invoice",
+        "category": "invalid",
+        "filename": "F20_invalid.pdf",
+        "expected_routing": "DIGITAL_PDF",
+        "expected_manual_review": true,
+        "expected_fields": {
+            "vendor_tax_id": "1234567890",
+            "invoice_number": "TEK2026000000020",
+            "invoice_date": null,
+            "tax_amount": 250.0,
+            "total_amount": 1500.0
+        }
+    }
+]
